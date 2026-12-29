@@ -1,4 +1,4 @@
-﻿using GHLearning.GrpcHealthChecksSample.GrpcService.Services;
+﻿using SampleGrpcHealthChecks.GrpcService.Services;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using OpenTelemetry;
 using OpenTelemetry.Exporter;
@@ -17,7 +17,7 @@ builder.Services.AddOpenTelemetry()
 	.AddService(builder.Configuration["ServiceName"]!))
 	.UseOtlpExporter(OtlpExportProtocol.Grpc, new Uri(builder.Configuration["OtlpEndpointUrl"]!))
 	.WithMetrics(metrics => metrics
-		.AddMeter("GHLearning.")
+		.AddMeter("SampleGrpcHealthChecks.")
 		.AddAspNetCoreInstrumentation()
 		.AddRuntimeInstrumentation()
 		.AddProcessInstrumentation()

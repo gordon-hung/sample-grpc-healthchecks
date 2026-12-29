@@ -1,7 +1,7 @@
-﻿using GHLearning.GrpcHealthChecksSample.GrpcService;
+﻿using SampleGrpcHealthChecks.GrpcService;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GHLearning.GrpcHealthChecksSample.WebApi.Controllers;
+namespace SampleGrpcHealthChecks.WebApi.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

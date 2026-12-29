@@ -1,7 +1,7 @@
 ﻿using Grpc.Core;
 using Grpc.Core.Interceptors;
 
-namespace GHLearning.GrpcHealthChecksSample.WebApi.Interceptors;
+namespace SampleGrpcHealthChecks.WebApi.Interceptors;
 
 public class ErrorHandlerInterceptor() : Interceptor
 {

@@ -35,7 +35,7 @@ builder.Services.AddOpenTelemetry()
 	.AddService(builder.Configuration["ServiceName"]!))
 	.UseOtlpExporter(OtlpExportProtocol.Grpc, new Uri(builder.Configuration["OtlpEndpointUrl"]!))
 	.WithMetrics(metrics => metrics
-		.AddMeter("GHLearning.")
+		.AddMeter("SampleGrpcHealthChecks.")
 		.AddAspNetCoreInstrumentation()
 		.AddRuntimeInstrumentation()
 		.AddProcessInstrumentation()

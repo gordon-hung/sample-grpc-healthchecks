@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GHLearning.GrpcHealthChecksSample.WebApi.Controllers;
+namespace SampleGrpcHealthChecks.WebApi.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

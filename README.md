@@ -1,6 +1,6 @@
-# ghlearning-grpc-healthchecks-sample
+# sample-grpc-healthchecks
 
-[![.NET](https://github.com/gordon-hung/ghlearning-grpc-healthchecks-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-grpc-healthchecks-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-grpc-healthchecks-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-grpc-healthchecks-sample)
+[![.NET](https://github.com/gordon-hung/sample-grpc-healthchecks/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-grpc-healthchecks/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-grpc-healthchecks/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-grpc-healthchecks)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -16,8 +16,8 @@ Health checks are exposed by an app as a gRPC service and are typically used by 
 
 | Project | Role |
 |---|---|
-| `GHLearning.GrpcHealthChecksSample.GrpcService` | gRPC server with the `greet.Greeter` service (`Protos/greet.proto`). `AddGrpcHealthChecks` maps the `greet.Greeter` health status to checks tagged `greeter`, and `MapGrpcHealthChecksService` exposes `grpc.health.v1.Health`. |
-| `GHLearning.GrpcHealthChecksSample.WebApi` | Web API that calls the gRPC service through typed clients, with logging, tracing and error-handling interceptors. |
+| `SampleGrpcHealthChecks.GrpcService` | gRPC server with the `greet.Greeter` service (`Protos/greet.proto`). `AddGrpcHealthChecks` maps the `greet.Greeter` health status to checks tagged `greeter`, and `MapGrpcHealthChecksService` exposes `grpc.health.v1.Health`. |
+| `SampleGrpcHealthChecks.WebApi` | Web API that calls the gRPC service through typed clients, with logging, tracing and error-handling interceptors. |
 
 ### Web API endpoints
 
@@ -34,8 +34,8 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download). Start the gR
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.GrpcHealthChecksSample.GrpcService
-dotnet run --project src/GHLearning.GrpcHealthChecksSample.WebApi
+dotnet run --project src/SampleGrpcHealthChecks.GrpcService
+dotnet run --project src/SampleGrpcHealthChecks.WebApi
 ```
 
 The tests need no running server: the gRPC service is hosted in memory and the Web API uses substituted clients.

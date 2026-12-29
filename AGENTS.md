@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-grpc-healthchecks-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-grpc-healthchecks**.
 
 ## Read the README first
 
@@ -15,15 +15,15 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-grpc-healthchecks-sample`
-- Solution: `GHLearning.GrpcHealthChecksSample.sln`
+- GitHub: `gordon-hung/sample-grpc-healthchecks`
+- Solution: `SampleGrpcHealthChecks.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleGrpcHealthChecks.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.GrpcHealthChecksSample.GrpcService/GHLearning.GrpcHealthChecksSample.GrpcService.csproj` (web)
-  - `src/GHLearning.GrpcHealthChecksSample.WebApi/GHLearning.GrpcHealthChecksSample.WebApi.csproj` (web)
-  - `tests/GHLearning.GrpcHealthChecksSample.GrpcServiceTests/GHLearning.GrpcHealthChecksSample.GrpcServiceTests.csproj` (tests)
-  - `tests/GHLearning.GrpcHealthChecksSample.WebApiTests/GHLearning.GrpcHealthChecksSample.WebApiTests.csproj` (tests)
+  - `src/SampleGrpcHealthChecks.GrpcService/SampleGrpcHealthChecks.GrpcService.csproj` (web)
+  - `src/SampleGrpcHealthChecks.WebApi/SampleGrpcHealthChecks.WebApi.csproj` (web)
+  - `tests/SampleGrpcHealthChecks.GrpcServiceTests/SampleGrpcHealthChecks.GrpcServiceTests.csproj` (tests)
+  - `tests/SampleGrpcHealthChecks.WebApiTests/SampleGrpcHealthChecks.WebApiTests.csproj` (tests)
 
 ## Build and test
 

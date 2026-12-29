@@ -1,5 +1,5 @@
-using GHLearning.GrpcHealthChecksSample.GrpcService;
-using GHLearning.GrpcHealthChecksSample.GrpcService.Services;
+using SampleGrpcHealthChecks.GrpcService;
+using SampleGrpcHealthChecks.GrpcService.Services;
 using Google.Protobuf;
 using Grpc.Core;
 using Grpc.Health.V1;
@@ -11,7 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OpenTelemetry.Instrumentation.AspNetCore;
 
-namespace GHLearning.GrpcHealthChecksSample.GrpcServiceTests;
+namespace SampleGrpcHealthChecks.GrpcServiceTests;
 
 public sealed class GrpcServiceTests : IDisposable
 {

@@ -1,0 +1,6 @@
+@SampleGrpcHealthChecks.WebApi_HostAddress = http://localhost:5170
+
+GET {{SampleGrpcHealthChecks.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

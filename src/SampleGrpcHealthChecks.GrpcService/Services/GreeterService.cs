@@ -1,6 +1,6 @@
 ﻿using Grpc.Core;
 
-namespace GHLearning.GrpcHealthChecksSample.GrpcService.Services;
+namespace SampleGrpcHealthChecks.GrpcService.Services;
 
 public class GreeterService(ILogger<GreeterService> logger) : Greeter.GreeterBase
 {
