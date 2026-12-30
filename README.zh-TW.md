@@ -1,6 +1,6 @@
 # sample-grpc-healthchecks
 
-[![.NET](https://github.com/gordon-hung/sample-grpc-healthchecks/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-grpc-healthchecks/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-grpc-healthchecks/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-grpc-healthchecks)
+[![.NET](https://github.com/gordon-hung/sample-grpc-healthchecks/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-grpc-healthchecks/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-grpc-healthchecks) [![codecov](https://codecov.io/github/gordon-hung/sample-grpc-healthchecks/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-grpc-healthchecks)
 
 [English](README.md) | **繁體中文**
 
