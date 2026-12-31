@@ -131,4 +131,4 @@ app.UseHealthChecks("/healthz", new HealthCheckOptions
 
 app.UseHealthChecksUI(config => config.UIPath = "/healthz-ui");
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

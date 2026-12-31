@@ -47,4 +47,4 @@ app.MapGet("/", () => "Communication with gRPC endpoints must be made through a 
 
 app.MapGrpcHealthChecksService();
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);
