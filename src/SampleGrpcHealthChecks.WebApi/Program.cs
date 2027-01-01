@@ -5,11 +5,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using OpenTelemetry;
-using OpenTelemetry.Exporter;
-using OpenTelemetry.Metrics;
-using OpenTelemetry.Resources;
-using OpenTelemetry.Trace;
+using SampleGrpcHealthChecks.ServiceDefaults;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,29 +25,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddWebApi((options, sp) => options.BaseUrl = builder.Configuration.GetValue<Uri>("GrpcService")!);
 
-//AddOpenTelemetry
-builder.Services.AddOpenTelemetry()
-	.ConfigureResource(resource => resource
-	.AddService(builder.Configuration["ServiceName"]!))
-	.UseOtlpExporter(OtlpExportProtocol.Grpc, new Uri(builder.Configuration["OtlpEndpointUrl"]!))
-	.WithMetrics(metrics => metrics
-		.AddMeter("SampleGrpcHealthChecks.")
-		.AddAspNetCoreInstrumentation()
-		.AddRuntimeInstrumentation()
-		.AddProcessInstrumentation()
-		.AddPrometheusExporter())
-	.WithTracing(tracing => tracing
-		.AddEntityFrameworkCoreInstrumentation()
-		.AddHttpClientInstrumentation()
-		.AddGrpcClientInstrumentation()
-		.AddAspNetCoreInstrumentation(options => options.Filter = (httpContext) => !httpContext.Request.Path.StartsWithSegments("/swagger", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/live", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/healthz", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/metrics", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/favicon.ico", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.Value!.Equals("/api/events/raw", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.Value!.EndsWith(".js", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/_vs", StringComparison.OrdinalIgnoreCase)));
+//AddOpenTelemetry (see SampleGrpcHealthChecks.ServiceDefaults)
+builder.AddServiceTelemetry();
 
 builder.Services.AddHealthChecks()
 		.AddCheck("self", () => HealthCheckResult.Healthy(), tags: ["live"]);

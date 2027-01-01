@@ -37,14 +37,29 @@ public static class ServiceCollectionExtensions
 	{
 		var grpcServiceOptions = services.BuildServiceProvider().GetRequiredService<IOptions<GrpcServiceOptions>>().Value;
 
-		var credentials = grpcServiceOptions.BaseUrl.Scheme.Equals("https", StringComparison.OrdinalIgnoreCase)
+		services.AddGrpcServiceClient<Greeter.GreeterClient>(grpcServiceOptions.BaseUrl);
+
+		services.AddGrpcServiceClient<Health.HealthClient>(grpcServiceOptions.BaseUrl);
+
+		return services;
+	}
+
+	/// <summary>
+	/// Adds a typed client with the retry policy and interceptors that every client of the gRPC service uses.
+	/// </summary>
+	private static IHttpClientBuilder AddGrpcServiceClient<TClient>(
+		this IServiceCollection services,
+		Uri baseUrl)
+		where TClient : class
+	{
+		var credentials = baseUrl.Scheme.Equals("https", StringComparison.OrdinalIgnoreCase)
 		   ? ChannelCredentials.SecureSsl
 		   : ChannelCredentials.Insecure;
 
-		services.AddGrpcClient<Greeter.GreeterClient>(
+		return services.AddGrpcClient<TClient>(
 			options =>
 			{
-				options.Address = grpcServiceOptions.BaseUrl;
+				options.Address = baseUrl;
 				options.ChannelOptionsActions.Add(options =>
 				{
 					options.Credentials = credentials;
@@ -70,37 +85,5 @@ public static class ServiceCollectionExtensions
 			.AddInterceptor<TracingHandlerInterceptor>(InterceptorScope.Client)
 			.AddInterceptor<LoggingHandlerInterceptor>(InterceptorScope.Client)
 			.AddInterceptor<ErrorHandlerInterceptor>(InterceptorScope.Client);
-
-		services.AddGrpcClient<Health.HealthClient>(
-			options =>
-			{
-				options.Address = grpcServiceOptions.BaseUrl;
-				options.ChannelOptionsActions.Add(options =>
-				{
-					options.Credentials = credentials;
-					options.ServiceConfig = new ServiceConfig
-					{
-						MethodConfigs =   {
-					new MethodConfig
-					{
-						Names = { MethodName.Default },
-						RetryPolicy = new RetryPolicy
-						{
-							MaxAttempts = 5,
-							InitialBackoff = TimeSpan.FromSeconds(1),
-							MaxBackoff = TimeSpan.FromSeconds(5),
-							BackoffMultiplier = 1.5,
-							RetryableStatusCodes = { StatusCode.Unavailable }
-						}
-					}
-						}
-					};
-				});
-			})
-			.AddInterceptor<TracingHandlerInterceptor>(InterceptorScope.Client)
-			.AddInterceptor<LoggingHandlerInterceptor>(InterceptorScope.Client)
-			.AddInterceptor<ErrorHandlerInterceptor>(InterceptorScope.Client);
-
-		return services;
 	}
 }

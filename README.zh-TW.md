@@ -18,6 +18,7 @@
 |---|---|
 | `SampleGrpcHealthChecks.GrpcService` | 提供 `greet.Greeter` 服務的 gRPC 伺服器（`Protos/greet.proto`）。`AddGrpcHealthChecks` 將 `greet.Greeter` 的健康狀態對應到標記為 `greeter` 的檢查，`MapGrpcHealthChecksService` 公開 `grpc.health.v1.Health`。 |
 | `SampleGrpcHealthChecks.WebApi` | 透過具型別用戶端呼叫 gRPC 服務的 Web API，含記錄、追蹤與錯誤處理 interceptor。 |
+| `SampleGrpcHealthChecks.ServiceDefaults` | 函式庫：兩個應用程式相同的 OpenTelemetry 設定。 |
 
 ### Web API 端點
 

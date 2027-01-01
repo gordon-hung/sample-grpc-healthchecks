@@ -21,6 +21,7 @@ The README explains what this sample demonstrates, how it is organised and how t
 - Root namespace: `SampleGrpcHealthChecks.*`. Keep namespaces aligned with project and folder names.
 - Projects:
   - `src/SampleGrpcHealthChecks.GrpcService/SampleGrpcHealthChecks.GrpcService.csproj` (web)
+  - `src/SampleGrpcHealthChecks.ServiceDefaults/SampleGrpcHealthChecks.ServiceDefaults.csproj` (library, OpenTelemetry setup shared by the apps)
   - `src/SampleGrpcHealthChecks.WebApi/SampleGrpcHealthChecks.WebApi.csproj` (web)
   - `tests/SampleGrpcHealthChecks.GrpcServiceTests/SampleGrpcHealthChecks.GrpcServiceTests.csproj` (tests)
   - `tests/SampleGrpcHealthChecks.WebApiTests/SampleGrpcHealthChecks.WebApiTests.csproj` (tests)
@@ -43,5 +44,6 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
 - Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
 - Keep the direct `IdentityModel` 5.2.0 reference: `AspNetCore.HealthChecks.UI` 9.0.0 needs it at run time, and without it `/healthz-ui` stays empty.
+- Put setup that is identical in both apps in `SampleGrpcHealthChecks.ServiceDefaults`; keep the health checks in the `Program.cs` of each app.
 - Values in `appsettings*.json` are local development samples. Never commit real secrets, tokens or connection strings.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `ci:`).

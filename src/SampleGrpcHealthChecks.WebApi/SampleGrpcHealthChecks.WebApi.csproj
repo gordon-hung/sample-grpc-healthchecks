@@ -14,18 +14,6 @@
 		<PackageReference Include="Grpc.AspNetCore.Server.ClientFactory" Version="2.85.0" />
 		<PackageReference Include="Grpc.HealthCheck" Version="2.85.0" />
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
-		<PackageReference Include="OpenTelemetry" Version="1.22.0" />
-		<PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.22.0" />
-		<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
-		<PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.22.0-beta.1" />
-		<PackageReference Include="OpenTelemetry.Exporter.Zipkin" Version="1.21.0" />
-		<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" Version="1.22.0-beta.1" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.GrpcNetClient" Version="1.22.0-beta.1" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.Process" Version="1.22.0-rc.1" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
 		<PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
 		<PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
@@ -39,6 +27,10 @@
 
 	<ItemGroup>
 		<Protobuf Include="..\SampleGrpcHealthChecks.GrpcService\Protos\greet.proto" Link="Protos\greet.proto" GrpcServices="Client" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\SampleGrpcHealthChecks.ServiceDefaults\SampleGrpcHealthChecks.ServiceDefaults.csproj" />
 	</ItemGroup>
 
 </Project>

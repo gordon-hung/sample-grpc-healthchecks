@@ -1,39 +1,14 @@
 ﻿using SampleGrpcHealthChecks.GrpcService.Services;
+using SampleGrpcHealthChecks.ServiceDefaults;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using OpenTelemetry;
-using OpenTelemetry.Exporter;
-using OpenTelemetry.Metrics;
-using OpenTelemetry.Resources;
-using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddGrpc();
 
-//AddOpenTelemetry
-builder.Services.AddOpenTelemetry()
-	.ConfigureResource(resource => resource
-	.AddService(builder.Configuration["ServiceName"]!))
-	.UseOtlpExporter(OtlpExportProtocol.Grpc, new Uri(builder.Configuration["OtlpEndpointUrl"]!))
-	.WithMetrics(metrics => metrics
-		.AddMeter("SampleGrpcHealthChecks.")
-		.AddAspNetCoreInstrumentation()
-		.AddRuntimeInstrumentation()
-		.AddProcessInstrumentation()
-		.AddPrometheusExporter())
-	.WithTracing(tracing => tracing
-		.AddEntityFrameworkCoreInstrumentation()
-		.AddHttpClientInstrumentation()
-		.AddGrpcClientInstrumentation()
-		.AddAspNetCoreInstrumentation(options => options.Filter = (httpContext) => !httpContext.Request.Path.StartsWithSegments("/swagger", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/live", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/healthz", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/metrics", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/favicon.ico", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.Value!.Equals("/api/events/raw", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.Value!.EndsWith(".js", StringComparison.OrdinalIgnoreCase) &&
-				!httpContext.Request.Path.StartsWithSegments("/_vs", StringComparison.OrdinalIgnoreCase)));
+//AddOpenTelemetry (see SampleGrpcHealthChecks.ServiceDefaults)
+builder.AddServiceTelemetry();
 
 builder.Services
 	.AddGrpcHealthChecks(options => options.Services.Map("greet.Greeter", r => r.Tags.Contains("greeter")))

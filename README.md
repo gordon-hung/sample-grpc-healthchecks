@@ -18,6 +18,7 @@ Health checks are exposed by an app as a gRPC service and are typically used by 
 |---|---|
 | `SampleGrpcHealthChecks.GrpcService` | gRPC server with the `greet.Greeter` service (`Protos/greet.proto`). `AddGrpcHealthChecks` maps the `greet.Greeter` health status to checks tagged `greeter`, and `MapGrpcHealthChecksService` exposes `grpc.health.v1.Health`. |
 | `SampleGrpcHealthChecks.WebApi` | Web API that calls the gRPC service through typed clients, with logging, tracing and error-handling interceptors. |
+| `SampleGrpcHealthChecks.ServiceDefaults` | Library: the OpenTelemetry setup that is the same in both apps. |
 
 ### Web API endpoints
 
